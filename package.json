@@ -1,0 +1,45 @@
+{
+  "name": "logic-code",
+  "version": "1.0.0",
+  "description": "AI代码逻辑化工具 - 桌面应用",
+  "main": "electron/main.js",
+  "author": "Logic Code Team",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\" \"electron .\"",
+    "backend": "cd backend && C:\\Users\\97554\\AppData\\Local\\Programs\\Python\\Python311\\python.exe -m uvicorn app.main:app --reload --port 8000",
+    "frontend": "cd frontend && npm run dev",
+    "build": "npm run build-frontend && npm run build-electron",
+    "build-frontend": "cd frontend && npm run build",
+    "build-electron": "electron-builder"
+  },
+  "build": {
+    "appId": "com.logiccode.app",
+    "productName": "Logic Code",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "backend/**/*",
+      "!backend/**/*.pyc",
+      "!backend/**/__pycache__"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2",
+    "tree-kill": "^1.2.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
